@@ -1,0 +1,60 @@
+services:
+  db:
+    container_name: mydb
+    image: mysql:8.0
+    restart: always
+    env_file:
+    - ./backend/.env
+    command: --default-authentication-plugin=mysql_native_password 
+    ports:
+      - 3306:3306
+    volumes:
+      - ./db.sql:/docker-entrypoint-initdb.d/db.sql
+    networks:
+      - mynetwork
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: phpmyadmin
+    restart: always
+    depends_on:
+      - db
+    environment:
+      - PMA_HOST=db
+    ports:
+      - 80:80
+    networks:
+      - mynetwork
+
+
+  api:
+    container_name: API_Backend
+    build: ./backend/
+    ports:
+      - 8081:8081
+    depends_on:
+      - db   
+    env_file:
+    - ./backend/.env
+    networks:
+      - mynetwork
+
+
+  web:
+    container_name: APP_frontend
+    build: ./frontend/
+    ports:
+      - 3000:3000
+    depends_on:
+      - db
+    env_file:
+    - ./frontend/.env
+    networks:
+      - mynetwork
+
+
+networks:
+  mynetwork:
+    driver: bridge
+
+
