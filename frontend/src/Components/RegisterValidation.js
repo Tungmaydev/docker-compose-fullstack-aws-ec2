@@ -21,13 +21,15 @@ function Validation(values){
     error.email = ""
    }
 
+   
+
 
 
    if(values.password ===""){
     error.password = "กรุณาใส่ password"
    }
    else if(!password_pattern.test(values.password)){
-    error.password = " ไม่พบ password นี้ "
+    error.password = " ไม่ตรงตาม pattern ของ password "
    }
    else{
     error.password = ""

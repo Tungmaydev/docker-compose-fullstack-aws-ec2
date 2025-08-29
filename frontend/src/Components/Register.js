@@ -1,7 +1,7 @@
 import React, {useState}  from 'react'
 import Validation from './RegisterValidation'
 import axios from 'axios'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import env from "react-dotenv";
 
 export default function Register() {
@@ -11,23 +11,31 @@ export default function Register() {
         password:""
     })
 
-  const handleInput = (event) =>{
-    setValues(prev=> ({...prev, [event.target.name]: [event.target.value]}))
+    const handleInput = (event) =>{
+         setValues(prev=> ({...prev, [event.target.name]: event.target.value}))
   }
 
+    const navigate = useNavigate();
+    const [errors, setErrors] = useState({});
   
-  const [errors, setErrors] = useState({});
-  
-  const handleSubmit = (event) => {
-    event.preventDefault();
-    setErrors(Validation(values));
 
-    if(errors.name ==="" && errors.email === "" && errors.password ===""){
+    const handleSubmit = (event) => {
+          event.preventDefault();
+
+    const validationErrors = Validation(values);
+          setErrors(validationErrors);
+
+    
+    if(Object.values(validationErrors).every(val => val === "")) {
         axios.post(env.API_URL+'/register', values)
-        .then(res=> console.log(res))
+        .then(res=> {
+                if(res.data.status === "Success"){
+                    navigate('/');
+                }else{
+                    alert("ไม่มีข้อมูล");
+                }
+            })
         .catch(err => console.log(err));
-
-
     }
   }
 

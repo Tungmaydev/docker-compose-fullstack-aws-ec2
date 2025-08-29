@@ -3,7 +3,6 @@ function Validation(values){
     const email_pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
     const password_pattern = /^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])[a-zA-Z0-9]{8,}$/
 
-    
 
    if(values.email ===""){
     error.email = "กรุณาใส่ email ที่ได้ลงทะเบียน"
@@ -16,7 +15,6 @@ function Validation(values){
    }
 
 
-
    if(values.password ===""){
     error.password = "กรุณาใส่ password"
    }
@@ -26,7 +24,6 @@ function Validation(values){
    else{
     error.password = ""
    }
-
    return error;
 }
 

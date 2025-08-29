@@ -6,6 +6,6 @@ CREATE TABLE `register` (
 	id INT PRIMARY KEY 	AUTO_INCREMENT,
    name VARCHAR(50),
    email VARCHAR(50),
-    password VARCHAR(20)
+   password VARCHAR(100)
 );
-INSERT INTO register (name, email ,password) VALUES ('parichart','parichart123@gmail.com','Tungmay123456789');
+
